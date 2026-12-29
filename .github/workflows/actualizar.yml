@@ -1,0 +1,30 @@
+name: Actualizar enlaces
+on:
+  schedule:
+    - cron: "17 13 * * *"  # 9:17 en Santo Domingo
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: actualizar
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 actualizar.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          WEBHOOK_APOLLO: ${{ secrets.WEBHOOK_APOLLO }}
+          WEBHOOK_BLUETOOTH: ${{ secrets.WEBHOOK_BLUETOOTH }}
+          WEBHOOK_WINEPS4: ${{ secrets.WEBHOOK_WINEPS4 }}
+          WEBHOOK_DOLPHIN: ${{ secrets.WEBHOOK_DOLPHIN }}
+          WEBHOOK_CREMA: ${{ secrets.WEBHOOK_CREMA }}
+          WEBHOOK_SMW: ${{ secrets.WEBHOOK_SMW }}
+      - name: Guardar estado
+        if: always()
+        run: |
+          [ -f estado.json ] || exit 0
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add estado.json
+          git diff --cached --quiet || (git commit -m "Actualiza estado" && git push)
