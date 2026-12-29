@@ -8,6 +8,7 @@ import urllib.request
 # Para añadir una app: "Canal": ("autor/repositorio", "variable del webhook")
 APPS = {
     "Apollo Save": ("bucanero/apollo-ps4", "WEBHOOK_APOLLO"),
+    "OrbisWeb": ("iHaiDeeZ/OrbisWeb", "WEBHOOK_ORBISWEB"),
     "Bluetooth Audio": ("XB-01/ps4-bt-audio", "WEBHOOK_BLUETOOTH"),
     "WinePS4": ("iHaiDeeZ/WinePS4", "WEBHOOK_WINEPS4"),
     "Dolphin": ("iHaiDeeZ/DolphinPS4", "WEBHOOK_DOLPHIN"),
