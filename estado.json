@@ -1,0 +1,20 @@
+{
+  "Apollo Save": {
+    "version": "v2.5.0"
+  },
+  "OrbisWeb": {
+    "version": "v1.10"
+  },
+  "Bluetooth Audio": {
+    "version": "v2.7.5"
+  },
+  "WinePS4": {
+    "version": "v01.64"
+  },
+  "Dolphin": {
+    "version": "v04.20"
+  },
+  "Crema": {
+    "version": "v03.30"
+  }
+}
